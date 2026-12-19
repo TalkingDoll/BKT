@@ -1,0 +1,21 @@
+data,d,method,splits,SW2,SW2 / reference,rms marginal W2 / reference,negative-count TV / reference
+"Z500, Euro-Atlantic",10,Reference (training days),10,0.0834 ± 0.0138,1.00,1.00,1.00
+"Z500, Euro-Atlantic",10,BKT,10,0.0860 ± 0.0136,1.04,0.97,1.13
+"Z500, Euro-Atlantic",10,LAWGD,10,0.0860 ± 0.0135,1.04,0.96,1.08
+"Z500, Euro-Atlantic",10,LIM,10,0.0929 ± 0.0127,1.12,1.14,1.14
+"Z500, Euro-Atlantic",10,"Training columns, shuffled independently",10,0.0876 ± 0.0145,1.05,0.99,1.04
+"Z500, Euro-Atlantic",20,Reference (training days),10,0.0769 ± 0.0103,1.00,1.00,1.00
+"Z500, Euro-Atlantic",20,BKT,10,0.0791 ± 0.0092,1.03,0.98,1.05
+"Z500, Euro-Atlantic",20,LAWGD,10,0.0791 ± 0.0091,1.03,0.97,1.00
+"Z500, Euro-Atlantic",20,LIM,10,0.0828 ± 0.0100,1.08,1.12,1.06
+"Z500, Euro-Atlantic",20,"Training columns, shuffled independently",10,0.0805 ± 0.0085,1.05,1.02,0.98
+"Z500, Euro-Atlantic",50,Reference (training days),10,0.0696 ± 0.0045,1.00,1.00,1.00
+"Z500, Euro-Atlantic",50,BKT,10,0.0701 ± 0.0045,1.01,0.96,0.95
+"Z500, Euro-Atlantic",50,LAWGD,10,0.0701 ± 0.0045,1.01,0.95,0.92
+"Z500, Euro-Atlantic",50,LIM,10,0.0727 ± 0.0058,1.04,1.07,0.95
+"Z500, Euro-Atlantic",50,"Training columns, shuffled independently",10,0.0724 ± 0.0051,1.04,1.01,0.91
+"TCWV, 50 grid cells",50,Reference (training days),10,0.1139 ± 0.0329,1.00,1.00,1.00
+"TCWV, 50 grid cells",50,BKT,10,0.1168 ± 0.0333,1.03,0.99,0.99
+"TCWV, 50 grid cells",50,LAWGD,10,0.1168 ± 0.0333,1.03,0.99,0.99
+"TCWV, 50 grid cells",50,LIM,10,0.1152 ± 0.0332,1.01,1.70,3.08
+"TCWV, 50 grid cells",50,"Training columns, shuffled independently",10,0.1188 ± 0.0319,1.05,1.02,1.10

@@ -1,0 +1,13 @@
+case,kappa,left,target,W2,mean_steps,max_steps
+discovery,0.01,1.000,0.5,2.015,228,248
+discovery,0.1,0.999,0.5,1.714,226,239
+discovery,1.0,0.502,0.5,0.132,113,226
+discovery,10.0,0.068,0.5,1.110,22,213
+discovery,100.0,0.008,0.5,1.201,9,198
+discovery,1000000.0,0.000,0.5,1.213,7,7
+equilibration,0.01,1.000,0.909,1.188,134,248
+equilibration,0.1,1.000,0.909,0.687,121,239
+equilibration,1.0,0.908,0.909,0.090,97,226
+equilibration,10.0,0.578,0.909,0.953,26,213
+equilibration,100.0,0.504,0.909,1.064,10,199
+equilibration,1000000.0,0.494,0.909,1.079,7,8

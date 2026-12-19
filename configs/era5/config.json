@@ -1,0 +1,43 @@
+{
+ "source": {
+  "dataset": "ERA5 reanalysis (Hersbach et al., 2020), WeatherBench 2 copy at 5.625 degrees, 6-hourly, 1959-2022",
+  "url": "gs://weatherbench2/datasets/era5/1959-2022-6h-64x32_equiangular_conservative.zarr",
+  "license": "CC-BY 4.0",
+  "attribution": "Contains modified Copernicus Climate Change Service information. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains."
+ },
+ "inputs": {
+  "z500_eatl": {
+   "file": "era5_z500_eatl.npz",
+   "sha256": "9903facfd7f5d6204a34b0a228c7d42f51e95532431fceb4b5e23f63dec56186",
+   "description": "500 hPa geopotential height (m), daily means, November to March, winters 1959/60 to 2020/21 (9378 days), 220 grid cells of the Euro-Atlantic sector 90W-30E, 20N-80N; weights sqrt(cos latitude)"
+  },
+  "tcwv_cells": {
+   "file": "era5_tcwv_cells.npz",
+   "sha256": "9fd98b0197f531250a6032c3197346e953cdb1f96ae7c8b7a7cc148ec6759804",
+   "description": "total column water vapour (kg m^-2), same days, at a regular lattice of 10 x 5 grid cells: every sixth longitude from 0E, latitudes 36.6S, 19.7S, 2.8S, 14.1N, 30.9N"
+  }
+ },
+ "protocol": {
+  "splits": 10,
+  "seed0": 0,
+  "M": 2000,
+  "n": 24,
+  "wfrac": 0.075,
+  "tol": 1e-08,
+  "r": 16,
+  "trim": 5,
+  "clip_training": true,
+  "src_mean": 0.5,
+  "src_sd": 0.5,
+  "dt": 0.02,
+  "S": [0.1, 0.125, 0.16, 0.2, 0.25, 0.32, 0.4, 0.5, 0.63, 0.8, 1.0, 1.25, 1.6, 2.0, 2.5, 3.2, 4.0, 5.0, 6.3, 8.0],
+  "directions": 1024,
+  "procs": 4
+ },
+ "runs": {
+  "z500_eatl_d10": {"input": "z500_eatl", "d": 10},
+  "z500_eatl_d20": {"input": "z500_eatl", "d": 20},
+  "z500_eatl_d50": {"input": "z500_eatl", "d": 50},
+  "tcwv_cells_d50": {"input": "tcwv_cells", "d": 50}
+ }
+}
