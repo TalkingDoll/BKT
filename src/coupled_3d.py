@@ -81,9 +81,10 @@ def bkt_field_rk4(field, c0, lam, T, dt, X0, eps0=1e-3, vmax=20.0):
     return X, float((floor | cap).mean())
 
 
-# masses of the eight wells under the FD density
+# masses of the eight wells under the FD density; a grid point on a boundary x_i = 0 is shared equally by both sides
 mesh = np.meshgrid(*axes, indexing='ij'); pts = np.stack([m.ravel() for m in mesh], 1); wts = np.exp(-(V3(pts) - V3(pts).min()))
-fd_masses = np.bincount(((pts > 0).astype(int) * (2 ** np.arange(d))).sum(1), weights=wts, minlength=8); fd_masses /= fd_masses.sum()
+right = np.where(np.abs(pts) < 1e-9, 0.5, (pts > 0).astype(float))
+fd_masses = np.array([(wts * np.prod([right[:, i] if (w >> i) & 1 else 1 - right[:, i] for i in range(d)], axis=0)).sum() for w in range(2 ** d)]); fd_masses /= fd_masses.sum()
 
 state = json.load(open(OUT)) if os.path.exists(OUT) else dict(rows=[])
 t_start = time.time()

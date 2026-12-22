@@ -8,8 +8,8 @@ The experiments cover Ornstein-Uhlenbeck processes, double-well and multi-well
 systems, separable high-dimensional products, the equal-data comparison, the
 dihedral marginal of alanine dipeptide, high barriers, Gaussian mixtures, the
 comparison with LAWGD, a coupled three-dimensional double well, the
-asymptotic variances in the OU setting, and daily winter fields of the ERA5
-reanalysis (500 hPa height and total column water vapour).
+asymptotic variances in the OU setting, and daily winter fields of
+ERA5 (500 hPa height and total column water vapour).
 
 ## Repository contents
 
@@ -77,7 +77,7 @@ See the first cell of [BKT_experiments.ipynb](BKT_experiments.ipynb).
 - [Alanine distribution](results/figures/fig_alanine.pdf)
 - [Alanine convergence](results/figures/fig_alanine_convergence.pdf)
 - [BKT and LAWGD with the same eigenpairs](results/figures/fig_lawgd_double_wells.pdf)
-- [ERA5 reanalysis](results/figures/fig_era5.pdf)
+- [ERA5](results/figures/fig_era5.pdf) and its [compact version](results/figures/fig_era5_main.pdf) in the main text
 
 ## Data attribution
 
@@ -86,7 +86,7 @@ by [mdshare](https://markovmodel.github.io/mdshare/ALA2/). Dataset attribution
 and licensing information are given in all_tables.md; the original dataset URL
 is recorded in the alanine configuration.
 
-The atmospheric experiment uses the ERA5 reanalysis (Hersbach et al., 2020) of
+The atmospheric experiment uses ERA5 (Hersbach et al., 2020) of
 the Copernicus Climate Change Service, licensed under CC-BY 4.0, in the
 5.625° copy of [WeatherBench 2](https://weatherbench2.readthedocs.io/)
 (Rasp et al., 2024). The files `data/era5_*.npz` contain modified Copernicus

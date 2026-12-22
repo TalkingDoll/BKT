@@ -1,6 +1,6 @@
-"""Figure 8 of the paper (BKT and LAWGD with the same eigenpairs), in the style of the other figures of the paper.
+"""Figure 6 of the paper (BKT and LAWGD with the same eigenpairs), in the style of the other figures of the paper.
 
-Reads the result files in data/ and writes results/figures/fig_lawgd_double_wells.pdf (Figure 8).
+Reads the result files in data/ and writes results/figures/fig_lawgd_double_wells.pdf (Figure 6).
 Independent panels carry their quantity as a title. A shared quantity of a row is written once on the left.
 The legend is placed below the panels."""
 import json, os

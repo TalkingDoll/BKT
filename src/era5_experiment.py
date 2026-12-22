@@ -1,4 +1,4 @@
-"""ERA5 reanalysis: BKT on daily winter anomalies of 500 hPa height and of total column water vapour.
+"""ERA5: BKT on daily winter anomalies of 500 hPa height and of total column water vapour.
 
 The coordinates are treated one by one, as in the 10D and 50D product experiments: one reversible gEDMD estimate
 (constant + Gaussians) per coordinate, with which BKT and LAWGD transport that coordinate.

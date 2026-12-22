@@ -2,7 +2,8 @@
 
     python -B src/era5_report.py
 
-writes results/tables/era5_results.csv, era5_convergence.csv and era5_flow_time.csv and results/figures/fig_era5.pdf.
+writes results/tables/era5_results.csv, era5_convergence.csv and era5_flow_time.csv and results/figures/fig_era5.pdf
+and fig_era5_main.pdf (the compact figure of the main text).
 Panel (a) uses the stored results only. Panel (b) shows the BKT and LAWGD particles of the first split at four flow
 times, which are transported again here for the three grid cells shown (a few seconds); this needs the input
 data/era5_tcwv_cells.npz."""
@@ -149,12 +150,34 @@ def fig_era5(store):
     fig.savefig(os.path.join(FIG, 'fig_era5.pdf')); plt.close(fig)
 
 
+def fig_era5_main(store):
+    """Compact figure of the main text, TCWV: sliced W2 against the flow time s (as in fig_era5 (a)), and the densities at
+    s = 8 (LIM at stationarity) at the grid cell with the most skewed training values, split 0 (as in fig_era5 (b))."""
+    from scipy.stats import gaussian_kde
+    cells, Xtr, Xte, Xb, Xl, Xm = first_split_tcwv(store); i, s = cells[0], TIMES[-1]
+    small = {'font.size': 6.5, 'axes.titlesize': 7, 'axes.labelsize': 6.5, 'legend.fontsize': 6, 'xtick.labelsize': 6, 'ytick.labelsize': 6}
+    with plt.rc_context(small):
+        fig, (ax_a, ax_b) = plt.subplots(1, 2, figsize=(2.75, 1.36))
+        name, d, _ = PANELS[-1]; convergence_panel(ax_a, store, name, d)
+        ax_a.set_title(r'Sliced $W_2$'); ax_a.set_xlabel(r'Flow time $s=\hat\lambda_1 t$', labelpad=1)
+        ax_a.set_yticks([0.1, 0.2, 0.4, 0.8], ['0.1', '0.2', '0.4', '0.8']); ax_a.minorticks_off(); ax_a.set_xticks([0.1, 1, 8], ['0.1', '1', '8'])
+        grid = np.linspace(-3.0, 5.0, 400); dens = lambda x: gaussian_kde(x, bw_method=0.5 * len(x) ** -0.2)(grid)      # half of Scott's bandwidth
+        ax_b.fill_between(grid, dens(Xte[:, i]), color=C['data'], lw=0)
+        ax_b.plot(grid, dens(Xl[i][s]), color=C['lawgd']); ax_b.plot(grid, dens(Xb[i][s]), color=C['bkt']); ax_b.plot(grid, dens(Xm[:, i]), color='k')
+        ax_b.set_title(f'Density at $s={s:g}$'); ax_b.set_xlabel('Standardized anomaly', labelpad=1)
+        fig.legend(handles=[Line2D([], [], color=C['bkt'], label='BKT'), Line2D([], [], color=C['lawgd'], label='LAWGD'),
+                            Line2D([], [], color='k', label='LIM'), Patch(color=C['data'], label='Ground truth')],
+                   loc='lower center', ncol=4, handlelength=1.2, columnspacing=0.8, handletextpad=0.4, bbox_to_anchor=(0.5, -0.045))
+        fig.subplots_adjust(left=0.115, right=0.985, top=0.865, bottom=0.40, wspace=0.27)
+        fig.savefig(os.path.join(FIG, 'fig_era5_main.pdf')); plt.close(fig)
+
+
 def main(png=False):
     """Write the tables and the PDFs (and PNG copies if png=True, for display in the notebook) and return the figure paths."""
     store = load(); tables(store); os.makedirs(FIG, exist_ok=True)
     with plt.style.context('default'), plt.rc_context(STYLE):       # independent of the settings of the calling session
-        fig_era5(store)
-    out = [os.path.join(FIG, 'fig_era5.pdf')]
+        fig_era5(store); fig_era5_main(store)
+    out = [os.path.join(FIG, f) for f in ('fig_era5.pdf', 'fig_era5_main.pdf')]
     if png:
         import subprocess
         for f in out:

@@ -1,6 +1,6 @@
 {
  "source": {
-  "dataset": "ERA5 reanalysis (Hersbach et al., 2020), WeatherBench 2 copy at 5.625 degrees, 6-hourly, 1959-2022",
+  "dataset": "ERA5 (Hersbach et al., 2020), WeatherBench 2 copy at 5.625 degrees, 6-hourly, 1959-2022",
   "url": "gs://weatherbench2/datasets/era5/1959-2022-6h-64x32_equiangular_conservative.zarr",
   "license": "CC-BY 4.0",
   "attribution": "Contains modified Copernicus Climate Change Service information. Neither the European Commission nor ECMWF is responsible for any use that may be made of the Copernicus information or data it contains."
