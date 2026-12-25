@@ -174,8 +174,8 @@ def overview_sampling(n=420, shown=36, steps=140):
         a, e = np.deg2rad(azimuth), np.deg2rad(elevation)
         return (gx * np.sin(a) + gy * np.cos(a)) * np.cos(e) + np.sin(e) > 0
 
-    fig, ax = canvas(5.6)
-    project = projector(5.3, 2.45, 1.32, azimuth, elevation, zscale, 12)
+    fig, ax = canvas(4.9)
+    project = projector(5.3, 1.75, 1.32, azimuth, elevation, zscale, 12)
     surface(ax, project, height, np.linspace(-3.95, 4.15, 170), np.linspace(-1.9, 1.9, 84), 1.75, fade)
     r = np.sqrt(-2 * np.log(1 - rng.random(n) * .93)); angle = 2 * np.pi * rng.random(n)
     start = source[:2] + source[3] * np.c_[r * np.cos(angle), r * np.sin(angle)]
@@ -192,10 +192,7 @@ def overview_sampling(n=420, shown=36, steps=140):
     ax.scatter(*p[(u * steps).astype(int), np.arange(shown)].T, s=26, c=cmap(u), lw=0, zorder=5)
     ax.scatter(*p[0][facing(q[0])].T, s=16, c='#a5e4f3', lw=0, zorder=4)
     ax.scatter(*p[-1][facing(q[-1])].T, s=16, c='#ffe0b0', lw=0, zorder=4)
-    im = render(fig)
-    text(im, project(source[0], 0, 0)[0], 5.08, 'Simple distribution', 74, '#c8ecf5')
-    text(im, project(2.05, 0, 0)[0], 5.08, 'Complex distribution', 74, '#ffe2bb')
-    im.save(os.path.join(FIG, 'overview_sampling.png'))
+    render(fig).save(os.path.join(FIG, 'overview_sampling.png'))
 
 
 if __name__ == '__main__':
