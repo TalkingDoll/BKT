@@ -33,6 +33,7 @@ venv/
 
 # Preview images written next to the published figure PDFs
 /results/figures/*.png
+!/results/figures/overview_*.png
 
 # Local environments, credentials, editor settings, and temporary work
 .env

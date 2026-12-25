@@ -11,6 +11,23 @@ comparison with LAWGD, a coupled three-dimensional double well, the
 asymptotic variances in the OU setting, and daily winter fields of
 ERA5 (500 hPa height and total column water vapour).
 
+## Overview
+
+Sampling moves points from a simple distribution to a complex target distribution:
+
+![Samples of a simple distribution are moved to a complex distribution](results/figures/overview_sampling.png)
+
+In samplers with interacting particles, the velocity of each particle depends
+on all the others and is recomputed at every step. In BKT the velocity field is
+fixed in advance, and each particle follows its own path:
+
+![Interacting particles and BKT](results/figures/overview_particles.png)
+
+Both pictures are illustrations, not figures or results of the paper. In the
+second one the motion across the barrier is computed with BKT for a
+one-dimensional double well, and the other coordinate is schematic. They are
+drawn by `src/overview_figures.py`.
+
 ## Repository contents
 
 ```text
@@ -18,7 +35,7 @@ BKT_experiments.ipynb   all experiments of the paper, with the cells that redraw
 src/                    Python code called by the notebook (experiments, plotting, data store)
 configs/                configurations of the reported runs
 results/
-  figures/              every figure of the paper (PDF)
+  figures/              every figure of the paper (PDF) and the two illustrations above (PNG)
   tables/               every table of the paper (CSV), and all_tables.md with the tables,
                         their interpretation and the reproduction commands
 data/                   stored results; the large archives are downloaded from Google Drive
