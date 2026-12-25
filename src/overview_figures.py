@@ -1,4 +1,4 @@
-"""Two illustrations for the README. They are not figures of the paper and show no experimental result.
+"""Two illustrations; the first one opens the README. They are not figures of the paper and show no experimental result.
 
     python -B src/overview_figures.py
 
